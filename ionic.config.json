@@ -1,0 +1,7 @@
+{
+  "name": "StockChef-Front",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

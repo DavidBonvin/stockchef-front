@@ -1,0 +1,118 @@
+# Dépendances Node.js
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Fichiers de construction et distribution
+dist
+build
+.output
+.nitro
+.cache
+.parcel-cache
+
+# Environnements et configuration
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# Logs
+logs
+*.log
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory utilisé par les outils comme istanbul
+coverage
+*.lcov
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+
+# Stores TypeScript v3.3 et plus
+*.tsbuildinfo
+
+# Cache des outils
+.eslintcache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Histoire des tests d'Ionic
+.ionic
+
+# Dossiers et fichiers spécifiques aux IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Fichiers spécifiques au système d'exploitation
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Documentation
+README.md
+*.md
+docs/
+.github/
+
+# Tests et mocks
+**/*.test.*
+**/*.spec.*
+**/__tests__/
+**/__mocks__/
+cypress/
+coverage/
+
+# Fichiers temporaires
+tmp/
+temp/
+.tmp/
+
+# Capacitor (Ionic)
+ios/
+android/
+capacitor.config.*
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Storybook
+.storybook/
+storybook-static/

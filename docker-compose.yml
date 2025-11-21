@@ -1,0 +1,48 @@
+services:
+  # Frontend StockChef (Ionic React) - Desarrollo
+  stockchef-frontend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: stockchef-frontend-dev
+    ports:
+      - "8100:8100"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_BASE_URL=http://host.docker.internal:8080/api
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - stockchef-network
+    restart: unless-stopped
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "8100"]
+
+  # Frontend Production (Nginx)
+  stockchef-frontend-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: stockchef-frontend-prod
+    ports:
+      - "3000:80"
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - stockchef-network
+    restart: unless-stopped
+    profiles:
+      - production
+
+# Réseaux
+networks:
+  stockchef-network:
+    driver: bridge
+    name: stockchef-network
