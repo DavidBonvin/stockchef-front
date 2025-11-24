@@ -1,0 +1,79 @@
+# Archivos y directorios a ignorar en Vercel
+
+# Dependencias
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Desarrollo local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Archivos de testing
+coverage
+*.lcov
+.nyc_output
+**/*.test.*
+**/*.spec.*
+**/__tests__/
+**/__mocks__/
+cypress/
+vitest.config.*
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+docker/
+
+# IDE y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistemas operativos
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Logs
+logs
+*.log
+lerna-debug.log*
+
+# Cache
+.cache
+.parcel-cache
+.eslintcache
+.stylelintcache
+
+# Temporal
+tmp/
+temp/
+.tmp/
+
+# Ionic específico
+ios/
+android/
+capacitor.config.*
+
+# Documentación
+docs/
+*.md
+!README.md
+
+# Configuración de desarrollo
+.browserslistrc

@@ -8,7 +8,7 @@ interface Environment {
 
 export const environment: Environment = {
   production: false,
-  apiUrl: 'http://localhost:8090/api',
+  apiUrl: import.meta.env.VITE_API_URL || 'https://stockchef-back-production.up.railway.app/api',
   appVersion: '1.0.0',
   appName: 'StockChef'
 };
@@ -16,7 +16,7 @@ export const environment: Environment = {
 // Pour la production
 export const productionEnvironment: Environment = {
   production: true,
-  apiUrl: 'https://your-production-api.com/api',
+  apiUrl: import.meta.env.VITE_API_URL || 'https://stockchef-back-production.up.railway.app/api',
   appVersion: '1.0.0',
   appName: 'StockChef'
 };
