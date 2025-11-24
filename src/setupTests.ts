@@ -4,44 +4,15 @@
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
 import 'whatwg-fetch';
-import { beforeAll, afterEach, afterAll, vi } from 'vitest';
+import { vi } from 'vitest';
 
-// Configurer les variables d'environnement pour les tests
-// Solo forzar URL de mocks si no hay variable de entorno específica
+// Configurar variables de entorno para tests
+// Por defecto usar Railway backend en producción
 if (!process.env.VITE_API_URL || process.env.VITE_API_URL === '') {
-  process.env.VITE_API_URL = 'http://localhost:3000/api';
+  process.env.VITE_API_URL = 'https://stockchef-back-production.up.railway.app/api';
 }
 
-// Solo configurar MSW si estamos usando mocks locales
-const shouldUseMSW = process.env.VITE_API_URL === 'http://localhost:3000/api';
-
-if (shouldUseMSW) {
-  console.log('🎭 Configurando MSW para mocks locales');
-  
-  // Setup MSW para mockear API calls en los tests
-  const setupMSW = async () => {
-    const { server } = await import('./__tests__/mocks/handlers');
-
-    // Configurer MSW avant tous les tests
-    beforeAll(() => {
-      server.listen({ onUnhandledRequest: 'warn' });
-    });
-
-    // Réinitialiser les handlers après chaque test
-    afterEach(() => {
-      server.resetHandlers();
-    });
-
-    // Nettoyer après tous les tests
-    afterAll(() => {
-      server.close();
-    });
-  };
-  
-  setupMSW();
-} else {
-  console.log('🌐 MSW deshabilitado - usando backend real:', process.env.VITE_API_URL);
-}
+console.log('🧪 Setup Tests - Backend URL:', process.env.VITE_API_URL);
 
 // Mock matchmedia
 Object.defineProperty(window, 'matchMedia', {
